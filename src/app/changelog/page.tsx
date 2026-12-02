@@ -20,7 +20,7 @@ type Entry = {
 const entries: Entry[] = [
   {
     version: "0.0.1",
-    date: "Launching soon",
+    date: "December 2, 2026",
     latest: true,
     description: "The first public release of Chizu.",
     features: [

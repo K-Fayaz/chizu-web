@@ -40,7 +40,10 @@ export function Pricing() {
         <p className="mx-auto mt-5 max-w-lg text-lg font-medium text-foreground/65">
           Lock in your monthly rate today — it never goes up. If Chizu
           doesn&apos;t fit how you work, email us within 14 days and
-          we&apos;ll refund you.
+          we&apos;ll refund you.{" "}
+          <Link href="/refund" className="font-bold text-brand hover:underline">
+            Refund policy
+          </Link>
         </p>
 
         <div className="mx-auto mt-14 max-w-xl">

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Laptop, Play, SquarePlus, Wand2, Share2 } from "lucide-react";
+import { Laptop, SquarePlus, Wand2, Share2 } from "lucide-react";
 import { Cloud, Eyebrow, Hills } from "./Scenery";
+import { WatchVideoButton } from "./WatchVideoButton";
 
 const steps = [
   {
@@ -54,13 +55,7 @@ export function Hero() {
             >
               Get Chizu
             </Link>
-            <Link
-              href="#"
-              className="flex items-center gap-2 rounded-full bg-white/70 px-5 py-3.5 text-base font-bold text-foreground ring-1 ring-foreground/10 transition hover:bg-white"
-            >
-              <Play className="h-4 w-4 text-coral" fill="currentColor" />
-              Watch video
-            </Link>
+            <WatchVideoButton className="flex items-center gap-2 rounded-full bg-white/70 px-5 py-3.5 text-base font-bold text-foreground ring-1 ring-foreground/10 transition hover:bg-white" />
           </div>
 
           <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-foreground/55">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SUPPORT_EMAIL } from "@/lib/site";
 import { Logo } from "./Logo";
 
 type FooterLink = { label: string; href: string };
@@ -10,15 +11,15 @@ const productLinks: FooterLink[] = [
 ];
 
 const companyLinks: FooterLink[] = [
-  { label: "Contact", href: "#" },
-  { label: "Privacy", href: "#" },
-  { label: "Terms", href: "#" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Refunds", href: "/refund" },
 ];
 
 const moreLinks: FooterLink[] = [
   { label: "Changelog", href: "/changelog" },
-  { label: "Twitter", href: "#" },
-  { label: "YouTube", href: "#" },
+  { label: "Download", href: "/download" },
 ];
 
 export function Footer() {
@@ -45,6 +46,13 @@ export function Footer() {
             <p className="mt-4 max-w-xs text-sm font-medium text-white/60">
               A useful map animation tool for everything you create.
             </p>
+
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="mt-4 inline-block text-sm font-semibold text-white/70 transition hover:text-white"
+            >
+              {SUPPORT_EMAIL}
+            </a>
           </div>
 
           <FooterColumn title="Product" links={productLinks} />
