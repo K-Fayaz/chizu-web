@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { FOUNDING_MEMBER_LIMIT } from "@/lib/dodo/pricing";
-import { AvatarGrid } from "./AvatarGrid";
 import { PricingCard } from "./PricingCard";
 import { Eyebrow } from "./Scenery";
 
@@ -72,16 +70,18 @@ export function Pricing() {
                   {tier.caption}
                 </span>
                 {tier.current && (
-                  <span className="mt-3 rounded-full bg-brand px-3 py-1 text-[11px] font-extrabold tracking-[0.12em] text-white">
-                    YOU ARE HERE
-                  </span>
+                  <>
+                    <span className="mt-3 rounded-full bg-brand px-3 py-1 text-[11px] font-extrabold tracking-[0.12em] text-white">
+                      YOU ARE HERE
+                    </span>
+                  </>
                 )}
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-5xl gap-6 text-left lg:grid-cols-[1fr_1.3fr] lg:items-stretch">
+        <div className="mx-auto mt-14 max-w-md text-left">
           <PricingCard
             cta={
               <Link
@@ -92,8 +92,6 @@ export function Pricing() {
               </Link>
             }
           />
-
-          <AvatarGrid total={FOUNDING_MEMBER_LIMIT} />
         </div>
       </div>
     </section>
