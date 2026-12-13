@@ -13,15 +13,34 @@ type Entry = {
   latest?: boolean;
   description: string;
   features: string[];
+  changes?: string[];
 };
 
 // Newest first, kept short: one plain sentence per feature. Set the date of
 // the 0.0.1 entry on launch day (it's the first public release).
 const entries: Entry[] = [
   {
+    version: "0.0.2",
+    date: "December 13, 2026",
+    latest: true,
+    description: "More control over your camera, timeline and highlights.",
+    features: [
+      "Pick a Political or Terrain map for each project.",
+      "Set camera keyframes to move the map exactly how you want.",
+      "Arrange your scenes on multiple timeline tracks.",
+      "Drag the end of a scene to change how long it lasts.",
+      "Add a border to a highlight, in your own colour and width.",
+      "Resize the timeline to give the map or your scenes more room.",
+    ],
+    changes: [
+      "Highlighting a place no longer moves the camera. Use keyframes for that, which also replace Pan and Start from world view.",
+      "A highlight now stays for exactly the duration you set.",
+      "On the Terrain map, highlights are see-through so the land shows underneath.",
+    ],
+  },
+  {
     version: "0.0.1",
     date: "December 2, 2026",
-    latest: true,
     description: "The first public release of Chizu.",
     features: [
       "Animate stories across a world map of countries and states.",
@@ -75,17 +94,27 @@ export default function ChangelogPage() {
                   {entry.description}
                 </p>
 
-                <p className="mt-6 text-xs font-semibold tracking-[0.15em] text-[#16140f]/40">
-                  FEATURES
-                </p>
-                <ul className="mt-3 space-y-2.5">
-                  {entry.features.map((feature) => (
-                    <li key={feature} className="flex gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                      <span className="text-sm text-[#16140f]/70">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+                {[
+                  { title: "FEATURES", items: entry.features },
+                  { title: "CHANGES", items: entry.changes },
+                ].map(
+                  ({ title, items }) =>
+                    items && (
+                      <div key={title}>
+                        <p className="mt-6 text-xs font-semibold tracking-[0.15em] text-[#16140f]/40">
+                          {title}
+                        </p>
+                        <ul className="mt-3 space-y-2.5">
+                          {items.map((item) => (
+                            <li key={item} className="flex gap-2.5">
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                              <span className="text-sm text-[#16140f]/70">{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ),
+                )}
               </div>
             ))}
           </div>
