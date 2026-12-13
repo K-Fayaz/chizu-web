@@ -31,9 +31,9 @@ export function PricingCard({ cta }: { cta: ReactNode }) {
         Only 50 spots at this launch rate — $14.99/month once they&apos;re gone.
         Your rate stays locked in for as long as you keep your subscription
         active.
-        <p className="mt-2 text-sm text-foreground/65">
-          46 out of 50 slots remaining.
-        </p>
+      </p>
+      <p className="mt-2 text-sm text-foreground/65">
+        46 out of 50 slots remaining.
       </p>
 
       <ul className="mt-5 space-y-2.5">
