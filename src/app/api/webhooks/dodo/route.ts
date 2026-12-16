@@ -2,7 +2,6 @@ import type { NextRequest } from "next/server";
 import type { Subscription } from "dodopayments/resources/subscriptions";
 import type { LicenseKey } from "dodopayments/resources/license-keys";
 import { dodo } from "@/lib/dodo/client";
-import { resolvePlanForProductId } from "@/lib/dodo/pricing";
 import { getUserByDodoCustomerId } from "@/lib/db/collections/users";
 import { upsertSubscriptionFromDodo } from "@/lib/db/collections/subscriptions";
 import { upsertLicenseKeyFromDodo } from "@/lib/db/collections/licenseKeys";
@@ -21,7 +20,6 @@ async function syncSubscription(data: Subscription) {
     dodoCustomerId: data.customer.customer_id,
     dodoSubscriptionId: data.subscription_id,
     productId: data.product_id,
-    plan: resolvePlanForProductId(data.product_id),
     status: data.status,
     currentPeriodEnd: new Date(data.next_billing_date),
     cancelAtNextBillingDate: data.cancel_at_next_billing_date,

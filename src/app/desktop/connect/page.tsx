@@ -96,7 +96,7 @@ export default async function DesktopConnectPage({
           {code}
         </code>
         . If someone sent you this link, close this tab — connecting would give
-        them access to your subscription.
+        them access to Chizu using your account.
       </div>
 
       <form action={approveDesktopConnection}>

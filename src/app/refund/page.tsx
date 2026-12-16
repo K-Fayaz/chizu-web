@@ -29,16 +29,10 @@ export default function RefundPage() {
           it. If you were charged by mistake, email us and we&apos;ll sort it out.
         </p>
       </Section>
-      <Section title="Founding rate">
-        <p>
-          The founding-member price is kept for as long as your subscription stays active. If you cancel, your spot is
-          released, and subscribing again later may be at the standard rate.
-        </p>
-      </Section>
       <Section title="Your projects">
         <p>
           Projects are stored on your computer. Cancelling or being refunded doesn&apos;t delete them, and you can still
-          open, play and export them.
+          open, play and edit them on Free. Once Pro ends, Free export limits apply.
         </p>
       </Section>
     </LegalPage>

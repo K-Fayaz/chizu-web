@@ -1,5 +1,16 @@
 # Changelog — app (engineering notes)
 
+## 2026-12-14 — Free and Pro
+
+- Pro costs $5 per month with no member limit. Both checkout flows use
+  `DODO_PRODUCT_ID_PRO`. Set this to the matching monthly USD product
+  for each payment environment before deploying.
+- Subscription access is checked by product ID and status. Desktop licenses
+  report `pro` for paid accounts. Free accounts retain the signed `none`
+  entitlement. Pricing cards render without an availability request.
+- The dashboard, desktop upgrade pages, download instructions, FAQ and
+  policies reflect the desktop Free plan.
+
 ## 2026-10-17 → 10-24 — Production on Vercel (chizu.app)
 
 The web app is deployed on Vercel at **`https://chizu.app`**, still with the test-mode keys for now. The desktop app talks to it: test builds use `CHIZU_API_URL=https://chizu.app`. Windows and Linux were tested end to end against it.

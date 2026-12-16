@@ -18,22 +18,27 @@ const faqs = [
   {
     question: "What export formats are supported?",
     answer:
-      "You can export your finished map animation as an MP4 video, with or without audio, at the resolution you choose.",
+      "Export MP4 videos at 30 fps in landscape (16:9) or portrait (9:16), with or without audio. Free exports are 480p with a Chizu watermark. Pro exports are 480p or 1080p without a watermark.",
   },
   {
-    question: "Do you offer a free trial?",
+    question: "Can I use Chizu for free?",
     answer:
-      "Not at the moment. Creating and editing projects needs an active subscription. You can cancel any time from your dashboard, and the projects on your computer stay there: you can still open, play and export them.",
+      "Yes. Sign in to use all editing tools without a credit card. Free includes three local projects and unlimited watermarked 480p exports up to 45 seconds each, including audio. You can edit longer videos and upgrade to export them in full.",
+  },
+  {
+    question: "How does the three-project limit work?",
+    answer:
+      "Chizu counts saved projects in the local app folder. Accounts using the same folder share that count. Deleting a project permanently removes it and frees a slot. Pro lets you keep unlimited projects.",
+  },
+  {
+    question: "What happens to my projects if I cancel Pro?",
+    answer:
+      "You keep Pro through the paid period. After that, you can still open and edit every saved project. Free export limits apply, and you can create another project once you have fewer than three saved.",
   },
   {
     question: "Can I use the videos commercially?",
     answer:
       "Yes. Videos you export with Chizu are yours to use however you like, including commercial projects.",
-  },
-  {
-    question: "What if I cancel and want to come back later?",
-    answer:
-      "Your founding rate stays locked in for as long as your subscription stays active. If you cancel, your spot opens up for someone else — so if you resubscribe after the 50 founding spots are gone, you'll be on the standard rate like any new customer.",
   },
 ];
 

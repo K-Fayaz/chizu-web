@@ -1,14 +1,12 @@
+import { getProProductId } from "@/lib/dodo/pricing";
 import { getDb } from "@/lib/db/client";
 import type { SubscriptionStatus } from "dodopayments/resources/subscriptions";
-
-export type PlanTier = "founding" | "standard";
 
 export type SubscriptionDoc = {
   clerkUserId: string;
   dodoCustomerId: string;
   dodoSubscriptionId: string;
   productId: string;
-  plan: PlanTier;
   status: SubscriptionStatus;
   currentPeriodEnd: Date;
   cancelAtNextBillingDate: boolean;
@@ -38,7 +36,6 @@ export async function upsertSubscriptionFromDodo(data: {
   dodoCustomerId: string;
   dodoSubscriptionId: string;
   productId: string;
-  plan: PlanTier;
   status: SubscriptionStatus;
   currentPeriodEnd: Date;
   cancelAtNextBillingDate: boolean;
@@ -53,7 +50,6 @@ export async function upsertSubscriptionFromDodo(data: {
         clerkUserId: data.clerkUserId,
         dodoCustomerId: data.dodoCustomerId,
         productId: data.productId,
-        plan: data.plan,
         status: data.status,
         currentPeriodEnd: data.currentPeriodEnd,
         cancelAtNextBillingDate: data.cancelAtNextBillingDate,
@@ -74,39 +70,10 @@ export async function getActiveSubscriptionByClerkId(clerkUserId: string) {
   // user already paid for (Dodo reports an immediate cancel as "cancelled").
   return subscriptions.findOne({
     clerkUserId,
+    productId: getProProductId(),
     $or: [
       { status: { $in: ACTIVE_STATUSES } },
       { status: "cancelled", currentPeriodEnd: { $gt: new Date() } },
     ],
   });
-}
-
-export async function countActiveFoundingSubscriptions() {
-  const subscriptions = await subscriptionsCollection();
-  return subscriptions.countDocuments({
-    plan: "founding",
-    status: { $in: ACTIVE_STATUSES },
-  });
-}
-
-export async function getFoundingMemberAvatars() {
-  const subscriptions = await subscriptionsCollection();
-
-  return subscriptions
-    .aggregate<{ imageUrl: string | null }>([
-      { $match: { plan: "founding", status: { $in: ACTIVE_STATUSES } } },
-      { $sort: { createdAt: 1 } },
-      {
-        $lookup: {
-          from: "users",
-          localField: "clerkUserId",
-          foreignField: "clerkUserId",
-          as: "user",
-        },
-      },
-      { $unwind: "$user" },
-      // Public data: only the profile image, never ids or emails.
-      { $project: { _id: 0, imageUrl: "$user.imageUrl" } },
-    ])
-    .toArray();
 }

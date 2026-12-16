@@ -5,27 +5,27 @@ import confetti from "canvas-confetti";
 
 export function CheckoutStatusBanner({
   status,
-  foundingLimit,
+  hasPro,
 }: {
   status: "active" | "failed" | undefined;
-  foundingLimit: number;
+  hasPro: boolean;
 }) {
   useEffect(() => {
-    if (status === "active") {
+    if (status === "active" && hasPro) {
       confetti({
         particleCount: 150,
         spread: 80,
         origin: { y: 0.3 },
       });
     }
-  }, [status]);
+  }, [status, hasPro]);
 
   if (status === "active") {
     return (
       <div className="mb-6 rounded-xl border border-brand/30 bg-brand/10 p-4 text-sm font-medium text-brand">
-        🎉 You&apos;re in! You&apos;re one of the first {foundingLimit}{" "}
-        founding members — your $5/mo rate is locked in for as long as
-        you stay subscribed.
+        {hasPro
+          ? "Welcome to Pro! You can now export in Full HD without a watermark."
+          : "We’re confirming your payment. Refresh in a moment to see your plan."}
       </div>
     );
   }

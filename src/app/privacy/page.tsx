@@ -42,7 +42,7 @@ export default function PrivacyPage() {
       <Section title="How we use it">
         <ul className="list-disc space-y-1 pl-5">
           <li>To sign you in and keep the desktop app connected to your account.</li>
-          <li>To check that your subscription is active and unlock the app.</li>
+          <li>To verify your account and enable the features included in your Free or Pro plan.</li>
           <li>To bill you, send receipts, and give you support.</li>
           <li>To keep the service secure, for example by limiting repeated sign-in attempts.</li>
         </ul>

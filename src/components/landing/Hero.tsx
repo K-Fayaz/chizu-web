@@ -53,7 +53,7 @@ export function Hero() {
               href="/download"
               className="rounded-full bg-brand px-7 py-3.5 text-base font-extrabold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-dark"
             >
-              Get Chizu
+              Download free
             </Link>
             <WatchVideoButton className="flex items-center gap-2 rounded-full bg-white/70 px-5 py-3.5 text-base font-bold text-foreground ring-1 ring-foreground/10 transition hover:bg-white" />
           </div>

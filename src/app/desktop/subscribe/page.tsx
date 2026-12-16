@@ -1,11 +1,8 @@
 import { auth } from "@clerk/nextjs/server";
-import { PricingCard } from "@/components/landing/PricingCard";
+import { PricingCard, PRO_PRICE } from "@/components/landing/PricingCard";
 import { getActiveSubscriptionByClerkId } from "@/lib/db/collections/subscriptions";
-import { getCheckoutPlan } from "@/lib/dodo/pricing";
 import { createDesktopCheckoutSession } from "@/app/dashboard/actions";
 import { DesktopCard, primaryButtonClass } from "../DesktopCard";
-
-const PRICE_LABEL = { founding: "$5", standard: "$14.99" } as const;
 
 // Opened by the desktop app's paywall. Checkout returns to
 // /desktop/subscribed; the app is polling meanwhile and unlocks on its own.
@@ -15,23 +12,22 @@ export default async function DesktopSubscribePage() {
   const subscription = await getActiveSubscriptionByClerkId(userId);
   if (subscription) {
     return (
-      <DesktopCard title="You're already subscribed">
+      <DesktopCard title="You already have Pro">
         <p>
-          Your subscription is active. Return to Chizu — it unlocks within a
+          Your subscription is active. Return to Chizu. Pro unlocks within a
           few seconds. You can close this tab.
         </p>
       </DesktopCard>
     );
   }
 
-  const { plan } = await getCheckoutPlan();
-
   return (
     <PricingCard
+      plan="pro"
       cta={
         <form action={createDesktopCheckoutSession}>
           <button type="submit" className={`mt-6 ${primaryButtonClass}`}>
-            Subscribe — {PRICE_LABEL[plan]}/mo
+            Upgrade to Pro · {PRO_PRICE}/mo
           </button>
         </form>
       }

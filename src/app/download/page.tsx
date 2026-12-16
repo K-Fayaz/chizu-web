@@ -8,7 +8,7 @@ import { RecommendedBadge } from "./RecommendedBadge";
 
 export const metadata: Metadata = {
   title: "Download — Chizu",
-  description: "Download Chizu for Windows and Linux.",
+  description: "Download Chizu for free on Windows and Linux. Create map videos and export in 480p.",
 };
 
 function formatDate(iso: string) {
@@ -44,7 +44,7 @@ export default async function DownloadPage() {
       <Navbar />
       <main className="flex-1 bg-white">
         <div className="mx-auto max-w-4xl px-6 pt-16 pb-20">
-          <h1 className="text-4xl font-semibold tracking-tight text-[#16140f]">Download Chizu</h1>
+          <h1 className="text-4xl font-semibold tracking-tight text-[#16140f]">Download Chizu for free</h1>
           <p className="mt-2 text-[#16140f]/60">
             {release
               ? `Version ${release.version} · released ${formatDate(release.publishedAt)}`
@@ -137,10 +137,11 @@ export default async function DownloadPage() {
             <section className="rounded-2xl bg-[#faf7ef] p-8">
               <h2 className="text-lg font-semibold text-[#16140f]">After installing</h2>
               <p className="mt-3 text-sm text-[#16140f]/70">
-                Chizu opens your browser so you can sign in or create an account. Creating and editing
-                projects needs an active subscription; see{" "}
+                Sign in through your browser, then choose Continue with Free in Chizu.
+                Save three projects locally and export watermarked 480p videos up to 45 seconds.
+                For longer videos or 1080p without a watermark,{" "}
                 <Link href="/#pricing" className="font-semibold text-brand hover:underline">
-                  pricing
+                  compare plans
                 </Link>
                 .
               </p>

@@ -4,7 +4,7 @@ import { auth } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { dodo } from "@/lib/dodo/client";
-import { getCheckoutPlan } from "@/lib/dodo/pricing";
+import { getProProductId } from "@/lib/dodo/pricing";
 import { ensureUserDoc } from "@/lib/clerk/ensureUserDoc";
 import { getUserByClerkId, setDodoCustomerId } from "@/lib/db/collections/users";
 import { revokeSessionForUser } from "@/lib/db/collections/desktopSessions";
@@ -32,14 +32,14 @@ async function getOrCreateDodoCustomerId(clerkUserId: string) {
 async function startCheckout(returnPath: "/dashboard" | "/desktop/subscribed") {
   const { userId } = await auth.protect();
 
+  const productId = getProProductId();
   const dodoCustomerId = await getOrCreateDodoCustomerId(userId);
-  const { plan, productId } = await getCheckoutPlan();
 
   const session = await dodo.checkoutSessions.create({
     product_cart: [{ product_id: productId, quantity: 1 }],
     customer: { customer_id: dodoCustomerId },
     return_url: `${process.env.NEXT_PUBLIC_APP_URL}${returnPath}`,
-    metadata: { clerkUserId: userId, plan },
+    metadata: { clerkUserId: userId, plan: "pro" },
   });
 
   if (!session.checkout_url) {

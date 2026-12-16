@@ -31,7 +31,7 @@ export function CTA() {
             href="/download"
             className="mt-8 inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 text-base font-extrabold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-dark"
           >
-            Get Chizu
+            Download free
           </Link>
 
           <div className="mt-5 flex items-center justify-center gap-2 text-sm font-semibold text-foreground/60 lg:justify-start">

@@ -25,7 +25,6 @@ export async function POST(request: Request) {
     clerkUserId: user.clerkUserId,
     deviceId: session.deviceId,
     entitlement: subscription ? "full" : "none",
-    plan: subscription?.plan ?? null,
   });
 
   const name = [user.firstName, user.lastName].filter(Boolean).join(" ");

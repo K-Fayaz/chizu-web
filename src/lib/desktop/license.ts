@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 import { importPKCS8, SignJWT, type CryptoKey } from "jose";
-import type { PlanTier } from "@/lib/db/collections/subscriptions";
 
 // Signed licenses the desktop app verifies offline with the public half of this key
 // (mappy/src-tauri/keys/license-public-<kid>.pem). exp is the hard ceiling of
@@ -37,7 +36,6 @@ export async function signLicense(data: {
   clerkUserId: string;
   deviceId: string;
   entitlement: Entitlement;
-  plan: PlanTier | null;
 }) {
   const issuedAt = Math.floor(Date.now() / 1000);
   const expiresAt = issuedAt + LICENSE_TTL_SECONDS;
@@ -46,7 +44,7 @@ export async function signLicense(data: {
     did: data.deviceId,
     lid: randomUUID(),
     ent: data.entitlement,
-    plan: data.plan,
+    plan: data.entitlement === "full" ? "pro" : null,
   })
     .setProtectedHeader({ alg: "EdDSA", kid: getKeyId(), typ: "JWT" })
     .setSubject(data.clerkUserId)

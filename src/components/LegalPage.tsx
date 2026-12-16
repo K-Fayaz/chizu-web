@@ -2,7 +2,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { SUPPORT_EMAIL } from "@/lib/site";
 
-export const LEGAL_UPDATED = "December 2, 2026";
+export const LEGAL_UPDATED = "December 14, 2026";
 
 // Shared shell for the plain-text pages (Privacy, Terms, Refunds, Contact).
 export function LegalPage({

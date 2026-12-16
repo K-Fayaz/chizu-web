@@ -24,14 +24,16 @@ export default function TermsPage() {
           responsible for activity on it. You can sign computers out from your dashboard.
         </p>
       </Section>
-      <Section title="Subscription and payment">
+      <Section title="Free and Pro plans">
         <ul className="list-disc space-y-1 pl-5">
-          <li>Creating and editing projects needs an active paid subscription, billed monthly.</li>
+          <li>Free includes all editing tools and up to three saved projects per local installation.
+            Free exports are watermarked 480p videos up to 45 seconds long, including audio.</li>
+          <li>Pro is billed monthly. It includes unlimited projects and watermark-free exports
+            at 480p or 1080p with no plan limit on video duration.</li>
           <li>Payments are processed by Dodo Payments. Prices are shown at checkout.</li>
           <li>Subscriptions renew automatically until you cancel. You can cancel any time from your dashboard.</li>
-          <li>After you cancel, you keep access until the end of the period you paid for.</li>
+          <li>After cancellation, Pro continues through the paid period. Free limits then apply. You can still edit existing projects, even if you have more than three.</li>
           <li>Refunds follow our <a href="/refund" className="font-semibold text-brand hover:underline">refund policy</a>.</li>
-          <li>The founding-member price applies while your subscription stays active, as described on our pricing section.</li>
         </ul>
       </Section>
       <Section title="Your projects and videos">
@@ -76,7 +78,7 @@ export default function TermsPage() {
       <Section title="Ending your use">
         <p>
           You can stop using Chizu and cancel at any time. We may suspend or end accounts that break these terms. You can
-          still open and export projects stored on your computer.
+          keep your local project files. Access to editing and export requires a signed-in account and follows your current plan.
         </p>
       </Section>
       <Section title="Changes and contact">

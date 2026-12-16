@@ -1,60 +1,77 @@
 import type { ReactNode } from "react";
-import { Check } from "lucide-react";
-import { Logo } from "./Logo";
+import Image from "next/image";
+import { Clock3, Folders, MonitorPlay, Stamp, Video } from "lucide-react";
+import { Cloud, Hills } from "./Scenery";
 
-const perks = [
-  "Your $5/month rate, locked in for as long as you stay subscribed",
-  "Unlimited projects",
-  "All export options",
-  "Audio support",
-  "Free updates",
+export const PRO_PRICE = "$5";
+
+const comparison = [
+  { icon: MonitorPlay, label: "Video quality", free: "480p", pro: "480p or 1080p Full HD" },
+  { icon: Stamp, label: "Watermark", free: "Yes", pro: "No" },
+  { icon: Clock3, label: "Video length", free: "Up to 45 seconds", pro: "Unlimited" },
+  { icon: Folders, label: "Saved projects", free: "3 per computer", pro: "Unlimited" },
+  { icon: Video, label: "MP4 exports", free: "Unlimited", pro: "Unlimited" },
 ];
 
-export function PricingCard({ cta }: { cta: ReactNode }) {
+type Props = {
+  plan: "free" | "pro";
+  cta: ReactNode;
+};
+
+export function PricingCard({ plan, cta }: Props) {
+  const free = plan === "free";
   return (
-    <div className="h-full rounded-[2rem] bg-white p-7 shadow-xl shadow-foreground/5 ring-1 ring-foreground/5">
-      <div className="flex items-center justify-between border-b border-foreground/5 pb-4">
-        <Logo />
-        <span className="rounded-full bg-sand px-2.5 py-1 text-xs font-bold text-foreground/60">
-          Desktop app
-        </span>
+    <article
+      style={{ fontFamily: "var(--font-nunito, system-ui), system-ui, sans-serif" }}
+      className={`flex h-full flex-col overflow-hidden rounded-[2rem] bg-white text-left text-foreground shadow-xl shadow-foreground/5 ${free ? "ring-1 ring-foreground/10" : "ring-2 ring-brand"}`}>
+      <div className={`relative isolate overflow-hidden px-5 pt-6 pb-10 sm:px-7 ${free
+        ? "bg-linear-to-br from-[#d9ecfb] to-[#eff8e5]"
+        : "bg-linear-to-br from-ink to-brand text-white"}`}>
+        <Hills className="absolute inset-x-0 bottom-0 -z-10 h-16 w-full" />
+        {free ? (
+          <Cloud className="absolute top-4 left-[45%] -z-10 w-14 opacity-80" />
+        ) : (
+          <span aria-hidden className="absolute top-5 left-[48%] -z-10 text-xl text-amber-200">✦</span>
+        )}
+        <Image
+          src={free ? "/chizu-mascot.png" : "/Chizu%20Earth%20Mascot%20with%20Crowned%20Star.png"}
+          alt=""
+          width={180}
+          height={150}
+          className="absolute right-2 bottom-2 -z-10 h-auto w-[42%] max-w-40 sm:right-4"
+        />
+        <h3 className="text-2xl font-black tracking-tight">{free ? "Free" : "Pro"}</h3>
+        <p className="mt-2 flex items-baseline gap-2">
+          <span className="text-5xl font-black tracking-tight">{free ? "$0" : PRO_PRICE}</span>
+          <span className="text-sm font-bold opacity-80">/ month</span>
+        </p>
       </div>
 
-      <div className="mt-5 flex items-baseline gap-2">
-        <span className="text-5xl font-black tracking-tight text-foreground">
-          $5
-        </span>
-        <span className="text-base font-semibold text-foreground/50">/ month</span>
+      <div className="flex flex-1 flex-col px-5 pt-5 pb-6 sm:px-7">
+        <p className="text-base leading-snug font-extrabold">
+          {free ? "Create short map clips for free." : "Export longer videos in Full HD."}
+        </p>
+        <p className="mt-1 text-sm leading-relaxed text-foreground/75">
+          {free
+            ? "Try every editing tool. Your audio counts toward the 45-second export limit."
+            : "Save as many projects as you like and publish without the Chizu watermark."}
+        </p>
+        <dl className="mt-4 flex-1 divide-y divide-foreground/10 text-sm">
+          {comparison.map(({ icon: Icon, label, ...values }) => (
+            <div key={label} className="flex items-center justify-between gap-3 py-3">
+              <dt className="flex items-center gap-2 font-semibold text-foreground/75">
+                <Icon aria-hidden className="size-4 shrink-0 text-brand" />
+                {label}
+              </dt>
+              <dd className={`text-right font-extrabold ${free ? "" : "text-brand-dark"}`}>{values[plan]}</dd>
+            </div>
+          ))}
+        </dl>
+        {cta}
+        <p className="mt-3 text-center text-xs font-bold text-foreground/65">
+          {free ? "No credit card required" : "Billed monthly in USD · Cancel anytime"}
+        </p>
       </div>
-
-      <p className="mt-3 rounded-2xl bg-coral/10 px-3.5 py-2.5 text-xs font-bold text-[#c2410c]">
-        Only 50 spots at this launch rate — $14.99/month once they&apos;re gone.
-        Your rate stays locked in for as long as you keep your subscription
-        active.
-      </p>
-      <p className="mt-2 text-sm text-foreground/65">
-        46 out of 50 slots remaining.
-      </p>
-
-      <ul className="mt-5 space-y-2.5">
-        {perks.map((perk) => (
-          <li
-            key={perk}
-            className="flex items-start gap-2.5 text-sm font-semibold text-foreground/75"
-          >
-            <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-land/25 text-[#3f6212]">
-              <Check className="h-3 w-3" strokeWidth={3} />
-            </span>
-            {perk}
-          </li>
-        ))}
-      </ul>
-
-      {cta}
-
-      <p className="mt-3 text-center text-xs font-semibold text-foreground/45">
-        Cancel anytime · Prices in USD
-      </p>
-    </div>
+    </article>
   );
 }
