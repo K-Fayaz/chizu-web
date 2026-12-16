@@ -16,13 +16,28 @@ type Entry = {
   changes?: string[];
 };
 
-// Newest first, kept short: one plain sentence per feature. Set the date of
-// the 0.0.1 entry on launch day (it's the first public release).
+// Newest first, with one sentence per feature.
 const entries: Entry[] = [
+  {
+    version: "0.0.3",
+    date: "December 16, 2026",
+    latest: true,
+    description: "Start for free and bring highlights and borders to life.",
+    features: [
+      "Fade in a highlight, wipe across a region, spread colour from the centre or reveal it in two halves.",
+      "Trace a border clockwise or anticlockwise, on its own or over a highlight.",
+      "Adjust the timing and easing of each animation, then preview it without moving the playhead.",
+      "Choose your video quality and check the exact dimensions before exporting.",
+    ],
+    changes: [
+      "Free includes all editing tools and space for three saved projects on this computer.",
+      "Export as often as you like on Free at 480p with a Chizu watermark, up to 45 seconds per video including audio.",
+      "Pro removes the project and duration limits and lets you export at 480p or 1080p without a watermark.",
+    ],
+  },
   {
     version: "0.0.2",
     date: "December 13, 2026",
-    latest: true,
     description: "More control over your camera, timeline and highlights.",
     features: [
       "Pick a Political or Terrain map for each project.",
