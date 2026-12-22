@@ -1,5 +1,5 @@
 import { revokeSessionByTokenHash } from "@/lib/db/collections/desktopSessions";
-import { getActiveSubscriptionByClerkId } from "@/lib/db/collections/subscriptions";
+import { getProAccess } from "@/lib/db/proAccess";
 import { getUserByClerkId } from "@/lib/db/collections/users";
 import { authenticateDesktopRequest, unauthorized } from "@/lib/desktop/auth";
 import { signLicense } from "@/lib/desktop/license";
@@ -20,11 +20,12 @@ export async function POST(request: Request) {
     return unauthorized();
   }
 
-  const subscription = await getActiveSubscriptionByClerkId(user.clerkUserId);
+  const access = await getProAccess(user.clerkUserId);
   const { license, expiresAt } = await signLicense({
     clerkUserId: user.clerkUserId,
     deviceId: session.deviceId,
-    entitlement: subscription ? "full" : "none",
+    plan: access?.plan ?? null,
+    validUntil: access?.plan === "weekly" ? access.expiresAt : undefined,
   });
 
   const name = [user.firstName, user.lastName].filter(Boolean).join(" ");

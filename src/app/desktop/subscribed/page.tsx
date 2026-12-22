@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
+import { getProAccess } from "@/lib/db/proAccess";
+import { PRO_PLANS } from "@/lib/dodo/pricing";
 import { DesktopCard, primaryButtonClass } from "../DesktopCard";
 
 // Dodo's checkout return_url for checkouts started from the desktop app.
@@ -8,28 +10,37 @@ import { DesktopCard, primaryButtonClass } from "../DesktopCard";
 export default async function DesktopSubscribedPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string }>;
+  searchParams: Promise<{ status?: string; plan?: string }>;
 }) {
-  await auth.protect();
-  const { status } = await searchParams;
+  const { userId } = await auth.protect();
+  const { status, plan } = await searchParams;
 
-  if (status === "failed") {
+  if (status === "failed" || status === "cancelled") {
+    const retryHref = plan === "weekly" || plan === "monthly"
+      ? `/desktop/subscribe?plan=${plan}`
+      : "/desktop/subscribe";
+
     return (
-      <DesktopCard title="Your payment didn't go through">
-        <p>No charge was made. You can try again with the same or a different card.</p>
-        <Link href="/desktop/subscribe" className={primaryButtonClass}>
+      <DesktopCard title="Your checkout didn't complete">
+        <p>You can try again with the same or a different card.</p>
+        <Link href={retryHref} className={primaryButtonClass}>
           Try again
         </Link>
       </DesktopCard>
     );
   }
 
-  if (status === "active") {
+  const selectedPlan = plan === "weekly" || plan === "monthly" ? PRO_PLANS[plan].name : "Pro access";
+
+  if (status === "active" || status === "succeeded") {
+    const access = await getProAccess(userId);
     return (
       <DesktopCard title="Payment received 🎉">
         <p>
-          Thanks for upgrading! Return to Chizu. Pro unlocks automatically
-          within a few seconds. You can close this tab.
+          {access
+            ? `Your ${PRO_PLANS[access.plan].name} is active.`
+            : `Your ${selectedPlan} will activate once Chizu verifies the payment.`}{" "}
+          You can close this tab and return to Chizu.
         </p>
       </DesktopCard>
     );
@@ -38,8 +49,7 @@ export default async function DesktopSubscribedPage({
   return (
     <DesktopCard title="Confirming your payment">
       <p>
-        Return to Chizu. Pro unlocks automatically as soon as your payment is
-        confirmed. You can close this tab.
+        Your {selectedPlan} will activate once Chizu verifies the payment. You can close this tab and return to Chizu.
       </p>
     </DesktopCard>
   );

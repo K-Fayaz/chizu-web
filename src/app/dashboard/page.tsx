@@ -2,8 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { UserButton } from "@clerk/nextjs";
 import { auth, currentUser } from "@clerk/nextjs/server";
-import { getActiveSubscriptionByClerkId } from "@/lib/db/collections/subscriptions";
-import { PricingCard, PRO_PRICE } from "@/components/landing/PricingCard";
+import { getProAccess } from "@/lib/db/proAccess";
+import { getAvailableProPlans, PRO_PLANS } from "@/lib/dodo/pricing";
+import { PricingCard } from "@/components/landing/PricingCard";
 import { createBillingPortalSession, createCheckoutSession } from "./actions";
 import { CheckoutStatusBanner } from "./CheckoutStatusBanner";
 import { DevicesCard } from "./DevicesCard";
@@ -16,11 +17,16 @@ export default async function DashboardPage({
   const { userId } = await auth.protect();
   const user = await currentUser();
   const { status } = await searchParams;
-  const checkoutStatus = status === "active" || status === "failed" ? status : undefined;
+  const checkoutStatus = status === "active" || status === "succeeded"
+    ? "active"
+    : status === "failed" || status === "cancelled"
+      ? "failed"
+      : undefined;
 
-  const subscription = await getActiveSubscriptionByClerkId(userId);
-
-  const confirming = checkoutStatus === "active" && !subscription;
+  const access = await getProAccess(userId);
+  const subscription = access?.plan === "monthly" ? access.subscription : null;
+  const plans = getAvailableProPlans();
+  const confirming = checkoutStatus === "active" && !access;
   const name = [user?.firstName, user?.lastName].filter(Boolean).join(" ");
 
   return (
@@ -52,14 +58,14 @@ export default async function DashboardPage({
         <div className="mt-6">
           <CheckoutStatusBanner
             status={checkoutStatus}
-            hasPro={Boolean(subscription)}
+            planName={access ? PRO_PLANS[access.plan].name : undefined}
           />
 
           {subscription ? (
             <div className="rounded-2xl border border-black/10 bg-white p-6 shadow-xl shadow-black/5">
-              <h2 className="text-lg font-semibold">Chizu Pro</h2>
+              <h2 className="text-lg font-semibold">{PRO_PLANS.monthly.name}</h2>
               <p className="mt-2 text-sm text-[#16140f]/70">
-                {PRO_PRICE}/month ·
+                {PRO_PLANS.monthly.price}/{PRO_PLANS.monthly.period} ·
                 Status:{" "}
                 <span className="font-medium">{subscription.status}</span>
                 {subscription.status === "cancelled"
@@ -76,6 +82,17 @@ export default async function DashboardPage({
                 </button>
               </form>
             </div>
+          ) : access?.plan === "weekly" ? (
+            <div className="rounded-2xl border border-black/10 bg-white p-6 shadow-xl shadow-black/5">
+              <h2 className="text-lg font-semibold">{PRO_PLANS.weekly.name}</h2>
+              <p className="mt-2 text-sm text-[#16140f]/70">
+                Access until {access.expiresAt.toLocaleString("en-US", {
+                  dateStyle: "long",
+                  timeStyle: "short",
+                  timeZone: "UTC",
+                })} UTC. This pass expires automatically.
+              </p>
+            </div>
           ) : !confirming ? (
             <>
               <section className="mb-6 rounded-2xl bg-brand/5 p-6">
@@ -85,19 +102,24 @@ export default async function DashboardPage({
                 </p>
                 <Link href="/download" className="mt-3 inline-block font-bold text-brand hover:underline">Download Chizu</Link>
               </section>
-              <PricingCard
-                plan="pro"
-                cta={
-                  <form action={createCheckoutSession}>
-                    <button
-                      type="submit"
-                      className="mt-6 flex w-full items-center justify-center rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-brand/30 transition hover:bg-brand-dark"
-                    >
-                      Upgrade to Pro · {PRO_PRICE}/mo
-                    </button>
-                  </form>
-                }
-              />
+              <div className={`grid gap-6 ${plans.length === 2 ? "sm:grid-cols-2" : ""}`}>
+                {plans.map((plan) => (
+                  <PricingCard
+                    key={plan}
+                    plan={plan}
+                    cta={
+                      <form action={createCheckoutSession.bind(null, plan)}>
+                        <button
+                          type="submit"
+                          className="mt-6 flex w-full items-center justify-center rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-brand/30 transition hover:bg-brand-dark"
+                        >
+                          Choose {PRO_PLANS[plan].name}
+                        </button>
+                      </form>
+                    }
+                  />
+                ))}
+              </div>
             </>
           ) : null}
         </div>

@@ -1,5 +1,20 @@
 # Changelog — app (engineering notes)
 
+## 2026-12-22 — Pro Weekly Pass
+
+- Added a $2 USD one-time pass that grants all Pro features for seven
+  days from confirmed payment and expires automatically.
+- The landing page always shows the Weekly Pass alongside Free and Pro
+  Monthly. Weekly checkout becomes available when its Dodo product is configured.
+- Each desktop onboarding choice opens its own pricing card in the browser.
+  Checkout confirmations and the dashboard show the active plan by name.
+- Verified `payment.succeeded` webhooks grant one pass per Dodo payment ID.
+  Desktop licenses identify the paid plan and cap Weekly access at the
+  pass expiry.
+- In each Dodo environment, set `DODO_PRODUCT_ID_PRO_WEEKLY` to the $2 USD
+  one-time product ID and enable `payment.succeeded` on the active webhook
+  endpoint at `/api/webhooks/dodo`.
+
 ## 2026-12-14 — Free and Pro
 
 - Pro costs $5 per month with no member limit. Both checkout flows use

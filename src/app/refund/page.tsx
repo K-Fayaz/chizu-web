@@ -19,7 +19,7 @@ export default function RefundPage() {
           takes for the money to show up depends on your bank or card issuer.
         </p>
       </Section>
-      <Section title="Cancelling">
+      <Section title="Cancelling Pro Monthly">
         <p>
           You can cancel at any time from your dashboard (Manage billing). After you cancel, you keep access until the
           end of the period you already paid for, and you won&apos;t be charged again.

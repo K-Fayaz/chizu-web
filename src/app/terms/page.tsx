@@ -28,10 +28,11 @@ export default function TermsPage() {
         <ul className="list-disc space-y-1 pl-5">
           <li>Free includes all editing tools and up to three saved projects per local installation.
             Free exports are watermarked 480p videos up to 45 seconds long, including audio.</li>
-          <li>Pro is billed monthly. It includes unlimited projects and watermark-free exports
+          <li>Pro includes unlimited projects and watermark-free exports
             at 480p or 1080p with no plan limit on video duration.</li>
+          <li>The Pro Weekly Pass is a one-time payment for seven days of access. It expires automatically.</li>
           <li>Payments are processed by Dodo Payments. Prices are shown at checkout.</li>
-          <li>Subscriptions renew automatically until you cancel. You can cancel any time from your dashboard.</li>
+          <li>Pro Monthly renews automatically until you cancel. You can cancel any time from your dashboard.</li>
           <li>After cancellation, Pro continues through the paid period. Free limits then apply. You can still edit existing projects, even if you have more than three.</li>
           <li>Refunds follow our <a href="/refund" className="font-semibold text-brand hover:underline">refund policy</a>.</li>
         </ul>

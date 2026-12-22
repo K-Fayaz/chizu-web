@@ -1,13 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { importPKCS8, SignJWT, type CryptoKey } from "jose";
+import type { ProPlan } from "@/lib/dodo/pricing";
 
 // Signed licenses the desktop app verifies offline with the public half of this key
 // (mappy/src-tauri/keys/license-public-<kid>.pem). exp is the hard ceiling of
 // the offline window: past 7 days without a refresh, the desktop app drops to
 // restricted mode. See mappy/.claude/plans/desktop-licensing-plan.md §3.
 const LICENSE_TTL_SECONDS = 7 * 24 * 60 * 60;
-
-export type Entitlement = "full" | "none";
 
 let signingKey: Promise<CryptoKey> | undefined;
 
@@ -35,16 +34,20 @@ function getKeyId() {
 export async function signLicense(data: {
   clerkUserId: string;
   deviceId: string;
-  entitlement: Entitlement;
+  plan: ProPlan | null;
+  validUntil?: Date;
 }) {
   const issuedAt = Math.floor(Date.now() / 1000);
-  const expiresAt = issuedAt + LICENSE_TTL_SECONDS;
+  const offlineExpiry = issuedAt + LICENSE_TTL_SECONDS;
+  const expiresAt = data.validUntil
+    ? Math.min(offlineExpiry, Math.floor(data.validUntil.getTime() / 1000))
+    : offlineExpiry;
 
   const license = await new SignJWT({
     did: data.deviceId,
     lid: randomUUID(),
-    ent: data.entitlement,
-    plan: data.entitlement === "full" ? "pro" : null,
+    ent: data.plan ? "full" : "none",
+    plan: data.plan,
   })
     .setProtectedHeader({ alg: "EdDSA", kid: getKeyId(), typ: "JWT" })
     .setSubject(data.clerkUserId)
