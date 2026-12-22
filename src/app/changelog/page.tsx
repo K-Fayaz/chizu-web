@@ -14,14 +14,37 @@ type Entry = {
   description: string;
   features: string[];
   changes?: string[];
+  fixes?: string[];
 };
 
 // Newest first, with one sentence per feature.
 const entries: Entry[] = [
   {
+    version: "0.0.4",
+    date: "December 22, 2026",
+    latest: true,
+    description: "Rotate and tilt the map, undo timeline edits, and export at up to 60 fps.",
+    features: [
+      "Rotate and tilt the map, save the angle in camera keyframes, and double right-click to return to a flat, north-up view.",
+      "Edit a camera keyframe in place or duplicate it before or after its original time.",
+      "Undo and redo edits to camera keyframes, animation blocks, highlight styles, and timeline tracks.",
+      "Preview at up to 60 fps and choose 30 or 60 fps for MP4 exports on Free and Pro.",
+      "Get all Pro features for seven days with a one-time $2 Pro Weekly Pass.",
+    ],
+    changes: [
+      "Drag a camera keyframe past others. The playhead follows it, and the other keyframes stay at their original times.",
+      "Pause the camera by placing two identical keyframes. Existing Hold blocks keep their timing.",
+      "Choose Weekly Pass, Pro Monthly, or Free after sign-in. Each paid choice opens its own checkout page, and the account menu shows your active plan.",
+    ],
+    fixes: [
+      "The timeline offers Edit keyframe when a keyframe already exists at the playhead, so you can avoid overwriting its saved view.",
+      "Clicking a region selects the area under your pointer when the map is rotated and tilted.",
+      "Terrain tiles load into the visible corners of rotated and tilted maps.",
+    ],
+  },
+  {
     version: "0.0.3",
     date: "December 16, 2026",
-    latest: true,
     description: "Start for free and bring highlights and borders to life.",
     features: [
       "Fade in a highlight, wipe across a region, spread colour from the centre or reveal it in two halves.",
@@ -112,6 +135,7 @@ export default function ChangelogPage() {
                 {[
                   { title: "FEATURES", items: entry.features },
                   { title: "CHANGES", items: entry.changes },
+                  { title: "FIXES", items: entry.fixes },
                 ].map(
                   ({ title, items }) =>
                     items && (
