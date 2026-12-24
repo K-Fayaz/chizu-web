@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage, Section, SupportLink } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy policy — Chizu",
   description: "What Chizu collects, why, and who it's shared with.",
 };

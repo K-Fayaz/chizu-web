@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/landing/Logo";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 // Shared shell for the pages the desktop app opens in the browser
 // (connect, subscribe, subscribed): one centered card, nothing to navigate.

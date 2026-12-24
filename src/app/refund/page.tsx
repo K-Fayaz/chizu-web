@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage, Section, SupportLink } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/refund" },
   title: "Refund policy — Chizu",
   description: "Chizu's 14-day refund policy and how cancelling works.",
 };

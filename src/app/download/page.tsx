@@ -7,8 +7,9 @@ import { getLatestRelease, RELEASES_PAGE, RELEASES_REPO, type DownloadFile } fro
 import { RecommendedBadge } from "./RecommendedBadge";
 
 export const metadata: Metadata = {
-  title: "Download — Chizu",
-  description: "Download Chizu for free on Windows and Linux. Create map videos and export in 480p.",
+  alternates: { canonical: "/download" },
+  title: "Download Chizu for Windows and Linux — free map video maker",
+  description: "Download Chizu for free on Windows 10/11 and Linux (.deb, AppImage). Make animated map videos and export MP4 in 480p, or go Pro for 1080p.",
 };
 
 function formatDate(iso: string) {

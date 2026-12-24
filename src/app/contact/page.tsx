@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage, Section, SupportLink } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact — Chizu",
   description: "Get in touch with the Chizu team.",
 };
