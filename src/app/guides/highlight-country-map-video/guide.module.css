@@ -1,0 +1,128 @@
+.body {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: #304841;
+}
+.body h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  scroll-margin-top: 6rem;
+  margin: 3rem 0 1rem;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.body h2 span {
+  flex: none;
+  text-align: center;
+  background: var(--brand);
+  color: white;
+  font-size: 1.15rem;
+  line-height: 2.2rem;
+  width: 2.2rem;
+  border-radius: 50%;
+}
+.body p,
+.body ul,
+.body ol {
+  margin: 1rem 0;
+}
+.body strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+.body a {
+  color: var(--brand-dark);
+  text-decoration: underline;
+  font-weight: 700;
+}
+.body ul,
+.body ol {
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+.body ol {
+  list-style: decimal;
+}
+.body li {
+  padding-left: 0.25rem;
+  margin: 0.55rem 0;
+}
+.body li::marker {
+  color: var(--brand);
+  font-weight: 800;
+}
+.body details {
+  border-bottom: 1px solid #12302a24;
+  padding: 1rem 0;
+}
+.body summary {
+  cursor: pointer;
+}
+.demo {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid #12302a20;
+  background: white;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+.demo label {
+  flex: auto;
+}
+.demo select {
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  border: 1px solid #12302a40;
+  border-radius: 0.5rem;
+  padding: 0 0.5rem;
+  height: 2.75rem;
+}
+.effect0 {
+  animation: fade 1s ease-in-out;
+}
+.effect1 {
+  animation: wipe 1s ease-in-out;
+}
+.effect2 {
+  animation: radial 1s ease-in-out;
+}
+.effect3 {
+  animation: split 1s ease-in-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 80% 0 0);
+  }
+  to {
+    clip-path: inset(0 20% 0 0);
+  }
+}
+@keyframes radial {
+  from {
+    clip-path: circle(0%);
+  }
+  to {
+    clip-path: circle(45%);
+  }
+}
+@keyframes split {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0 20%);
+  }
+}

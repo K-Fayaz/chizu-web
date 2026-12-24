@@ -19,6 +19,7 @@ const companyLinks: FooterLink[] = [
 ];
 
 const moreLinks: FooterLink[] = [
+  { label: "Guides", href: "/guides" },
   { label: "Changelog", href: "/changelog" },
   { label: "Download", href: "/download" },
 ];

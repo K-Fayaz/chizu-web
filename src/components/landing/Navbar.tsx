@@ -9,6 +9,7 @@ const links = [
   ["Examples", "/#examples"],
   ["Features", "/#features"],
   ["Pricing", "/#pricing"],
+  ["Guides", "/guides"],
   ["Changelog", "/changelog"],
 ];
 

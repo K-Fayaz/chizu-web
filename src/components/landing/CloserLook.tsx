@@ -31,7 +31,7 @@ export function CloserLook() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <div>
           <h2 className="text-4xl leading-[1.08] font-semibold tracking-[-0.045em] sm:text-5xl">
-            From map to video
+            From map to animated video
           </h2>
           <div className="mt-8 divide-y divide-white/15 border-y border-white/15">
             {steps.map(({ title, description }, index) => (

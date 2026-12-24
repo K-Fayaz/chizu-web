@@ -21,6 +21,7 @@ export function Preview() {
         <span className={mapOnly ? "relative block aspect-video w-full overflow-hidden" : "block"}>
           <video
             {...videoProps}
+            aria-label="Chizu map video editor animating a route across Europe"
             width="1440"
             height="986"
             className={mapOnly ? "absolute top-[-8.889%] left-0 w-[128.571%] max-w-none" : "w-full"}

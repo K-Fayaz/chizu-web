@@ -10,14 +10,17 @@ export function Hero() {
       <div className="relative px-4 pt-12 sm:px-8 sm:pt-16">
         <Pacific />
         <h1 className="text-[clamp(2.25rem,11.2vw,6.625rem)] leading-[1.03] font-semibold tracking-[-0.055em] sm:text-[clamp(4rem,8vw,6.625rem)]">
+          <span className="mb-3 block text-sm font-semibold tracking-[0.02em] text-brand sm:mb-4 sm:text-lg">
+            Animated map video maker
+          </span>
           Make maps{" "}
           <em className="font-[family-name:var(--font-display)] font-normal text-[1.16em] leading-[0.85] tracking-[-0.035em] text-brand">
             move.
           </em>
         </h1>
         <p className="mx-auto mt-5 max-w-[35rem] text-base leading-relaxed text-balance text-[#50645f] sm:text-[19px]">
-          Create animated map videos. Fly between places, highlight countries, and time every move to your
-          voiceover.
+          The free map animation maker for YouTube, Shorts and TikTok. Fly between places, highlight countries,
+          and time every move to your voiceover.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3 sm:mt-7">
           <Link
