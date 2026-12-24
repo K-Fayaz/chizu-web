@@ -1,0 +1,102 @@
+.examples {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 4rem;
+}
+
+.examples::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: url(/contours.svg) center / cover no-repeat;
+  mask-image: linear-gradient(transparent, black 26%, black 72%, transparent);
+  opacity: 0.62;
+}
+
+.cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--ink);
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(15 42 36 / 9%);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame {
+    animation: preview 2.4s ease-in-out both;
+  }
+
+  .frame + .frame {
+    animation-delay: 1.75s;
+  }
+}
+
+@keyframes preview {
+  0% { opacity: 0; transform: scale(1); }
+  17%, 83% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+.dialog {
+  margin: auto;
+  width: min(92vw, max(224px, (100dvh - 144px) * 9 / 16), 29rem);
+  max-width: none;
+  max-height: 98dvh;
+  background: transparent;
+  color: white;
+}
+
+.dialog::backdrop {
+  background: rgb(4 19 16 / 85%);
+  backdrop-filter: blur(10px);
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: calc(100dvh - 144px);
+  min-height: 200px;
+  border-radius: 1rem;
+  background: black;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 10%);
+}
+
+.control:hover {
+  background: rgb(255 255 255 / 25%);
+}

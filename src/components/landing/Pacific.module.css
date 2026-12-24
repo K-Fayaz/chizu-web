@@ -1,0 +1,176 @@
+.pacific {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -670px;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(transparent 20%, #e2f1ed 55%, transparent);
+}
+
+.japan,
+.california {
+  position: absolute;
+  top: max(0px, 306px - 17.9vw);
+  width: min(37%, 670px);
+  mask-image: linear-gradient(transparent, #000 19%, #000 54%, transparent 100%);
+}
+
+.california {
+  right: 0;
+}
+
+.japan::before,
+.california::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  opacity: 0.76;
+}
+
+.japan::before {
+  background-image: url(/tokyo.webp);
+  mask-image: radial-gradient(ellipse 95% 71% at left 49%, #000 25%, #000a 48%, transparent 94%);
+}
+
+.california::before {
+  background-image: url(/california.webp);
+  mask-image: radial-gradient(ellipse 95% 71% at right 49%, #000 25%, #000a 48%, transparent 94%);
+}
+
+.pacific svg {
+  position: relative;
+  width: 100%;
+}
+
+.mobile {
+  display: none;
+}
+
+.japan svg {
+  mask-image: linear-gradient(to right, #000 52%, transparent 74%);
+}
+.california svg {
+  mask-image: linear-gradient(to left, #000 52%, transparent 74%);
+}
+
+.pacific text {
+  fill: #193935;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  paint-order: stroke;
+  stroke: #fafbf8cc;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.route {
+  stroke: #18635f;
+  stroke-width: 2;
+  stroke-dasharray: 5 7;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.plane {
+  fill: #114a46;
+  paint-order: stroke;
+  stroke: #fafbf8;
+  stroke-width: 4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .route {
+    animation: trace 3s ease-out both;
+  }
+  .plane {
+    animation: arrive 2s ease-out both;
+  }
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 72;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translate(-50px, 2px) rotate(-6deg);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1140px) {
+  .pacific text {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 999px) {
+  .japan,
+  .california {
+    top: calc(290px - 17.9vw);
+  }
+  .pacific text {
+    font-size: 21px;
+  }
+  .japan svg {
+    mask-image: linear-gradient(to right, #000 44%, transparent 63%);
+  }
+  .california svg {
+    mask-image: linear-gradient(to left, #000 44%, transparent 63%);
+  }
+  .plane {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .pacific {
+    inset: 0 0 -340px;
+  }
+  .japan,
+  .california {
+    width: 55%;
+    top: calc(100% - 293px - 26.65vw);
+  }
+  .california {
+    top: calc(100% - 293px - 24.33vw);
+  }
+  .pacific text {
+    font-size: 28px;
+  }
+  .japan svg,
+  .california svg {
+    mask-image: none;
+  }
+  .japan .route,
+  .california .route {
+    display: none;
+  }
+  .pacific .mobile {
+    display: block;
+    position: absolute;
+    bottom: 280px;
+    height: 60px;
+    z-index: 1;
+  }
+  .mobile .route {
+    stroke-width: 1.25;
+    stroke-dasharray: 3 4;
+  }
+}
+
+@media (min-width: 500px) and (max-width: 767px) {
+  .pacific text {
+    font-size: 19px;
+  }
+}

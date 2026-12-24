@@ -1,50 +1,68 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 
-export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+const links = [
+  ["Examples", "/#examples"],
+  ["Features", "/#features"],
+  ["Pricing", "/#pricing"],
+  ["Changelog", "/changelog"],
+];
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+export function Navbar() {
+  const [open, setOpen] = useState(false);
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled
-          ? "border-foreground/5 bg-background/80 backdrop-blur"
-          : "border-transparent bg-transparent"
-      }`}
+      className="sticky top-0 z-50 border-b border-ink/8 bg-[#fafbf8]/95 backdrop-blur-md"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-        <Link href="/" aria-label="Chizu home">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-3 min-[360px]:px-5 sm:h-[76px] sm:px-8">
+        <Link href="/" aria-label="Chizu home" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
-
-        <nav className="hidden items-center gap-8 text-sm font-bold text-foreground/70 md:flex">
-          <Link href="/#features" className="transition hover:text-brand">
-            Features
+        <div className="flex items-center gap-1 min-[360px]:gap-3 md:contents">
+          <button
+            type="button"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open}
+            aria-controls="navigation"
+            className="order-last grid size-10 cursor-pointer place-items-center md:hidden"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+          <nav
+            id="navigation"
+            className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-ink/10 bg-[#fafbf8] px-6 py-3 text-[15px] font-medium text-ink/80 md:static md:flex md:flex-row md:gap-9 md:border-0 md:bg-transparent md:p-0 md:text-sm`}
+          >
+            {links.map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setOpen(false)}
+                className="py-3 transition hover:text-brand"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <Link
+            href="/download"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2 rounded-lg bg-ink px-3 py-2.5 whitespace-nowrap sm:px-4 text-sm font-medium text-white transition hover:bg-brand-dark"
+          >
+            Get Chizu <ArrowUpRight size={16} />
           </Link>
-          <Link href="/#pricing" className="transition hover:text-brand">
-            Pricing
-          </Link>
-          <Link href="/changelog" className="transition hover:text-brand">
-            Changelog
-          </Link>
-        </nav>
-
-        <Link
-          href="/download"
-          className="rounded-full bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-md shadow-brand/25 transition hover:bg-brand-dark"
-        >
-          Get Chizu
-        </Link>
+        </div>
       </div>
     </header>
   );

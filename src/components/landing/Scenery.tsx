@@ -10,15 +10,6 @@ export function Pin({ className = "" }: { className?: string }) {
   );
 }
 
-export function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-[0.25em] text-brand">
-      <Pin className="h-4 w-4" />
-      {children}
-    </span>
-  );
-}
-
 export function Cloud({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 112 56" aria-hidden className={className} fill="#fff">

@@ -5,7 +5,7 @@ import { Play, X } from "lucide-react";
 
 const VIDEO_ID = "dhCZGSITB2g";
 
-// "Watch video" button that plays the demo in a modal on the same page.
+// "Watch demo" button that plays the demo in a modal on the same page.
 // Uses a native <dialog>, so Escape, focus trapping and the backdrop come for
 // free. The iframe only exists while the modal is open, which also stops the
 // video when it closes.
@@ -23,8 +23,8 @@ export function WatchVideoButton({ className }: { className?: string }) {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={className}>
-        <Play className="h-4 w-4 text-coral" fill="currentColor" />
-        Watch video
+        <Play className="size-4" fill="currentColor" />
+        Watch demo
       </button>
 
       <dialog

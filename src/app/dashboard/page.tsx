@@ -12,11 +12,11 @@ import { DevicesCard } from "./DevicesCard";
 export default async function DashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string }>;
+  searchParams: Promise<{ status?: string; plan?: string }>;
 }) {
   const { userId } = await auth.protect();
   const user = await currentUser();
-  const { status } = await searchParams;
+  const { status, plan: requestedPlan } = await searchParams;
   const checkoutStatus = status === "active" || status === "succeeded"
     ? "active"
     : status === "failed" || status === "cancelled"
@@ -25,7 +25,9 @@ export default async function DashboardPage({
 
   const access = await getProAccess(userId);
   const subscription = access?.plan === "monthly" ? access.subscription : null;
-  const plans = getAvailableProPlans();
+  const availablePlans = getAvailableProPlans();
+  const selected = availablePlans.find((plan) => plan === requestedPlan);
+  const plans = selected ? [selected] : availablePlans;
   const confirming = checkoutStatus === "active" && !access;
   const name = [user?.firstName, user?.lastName].filter(Boolean).join(" ");
 
@@ -102,6 +104,11 @@ export default async function DashboardPage({
                 </p>
                 <Link href="/download" className="mt-3 inline-block font-bold text-brand hover:underline">Download Chizu</Link>
               </section>
+              {selected && availablePlans.length > 1 && (
+                <Link href="/dashboard" className="mb-4 inline-block text-sm font-medium text-brand underline underline-offset-4">
+                  Compare both Pro options
+                </Link>
+              )}
               <div className={`grid gap-6 ${plans.length === 2 ? "sm:grid-cols-2" : ""}`}>
                 {plans.map((plan) => (
                   <PricingCard

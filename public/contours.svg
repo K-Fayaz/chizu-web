@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1050" fill="none">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#428c79" stop-opacity=".28"/>
+      <stop offset=".29" stop-color="#428c79" stop-opacity="0"/>
+      <stop offset=".71" stop-color="#428c79" stop-opacity="0"/>
+      <stop offset="1" stop-color="#428c79" stop-opacity=".28"/>
+    </linearGradient>
+    <path id="ridge" d="M-290 45C-110 39-155 118-50 147S93 110 123 187 76 286 163 316 291 297 292 384 394 455 425 517 414 604 573 627"/>
+    <g id="slope">
+      <use href="#ridge"/>
+      <use href="#ridge" transform="translate(-9 9)"/>
+      <use href="#ridge" transform="translate(-18 18)"/>
+      <use href="#ridge" transform="translate(-27 27)"/>
+      <use href="#ridge" transform="translate(-36 36)"/>
+    </g>
+    <g id="range">
+      <use href="#slope" transform="translate(192 -180) rotate(-5)"/>
+      <use href="#slope" transform="translate(144 -135) rotate(-4)"/>
+      <use href="#slope" transform="translate(96 -90) rotate(-3)"/>
+      <use href="#slope" transform="translate(48 -45) rotate(-2)"/>
+      <use href="#slope"/>
+      <use href="#slope" transform="translate(-48 45) rotate(2)"/>
+      <use href="#slope" transform="translate(-96 90) rotate(4)"/>
+      <use href="#slope" transform="translate(-144 135) rotate(6)"/>
+      <use href="#slope" transform="translate(-192 180) rotate(8)"/>
+      <use href="#slope" transform="translate(-240 225) rotate(10)"/>
+      <use href="#slope" transform="translate(-288 270) rotate(12)"/>
+    </g>
+    <mask id="lines">
+      <g stroke="white" stroke-width=".85">
+        <use href="#range" transform="translate(-20 -32)"/>
+        <use href="#range" transform="translate(1390 595) rotate(183)"/>
+      </g>
+    </mask>
+  </defs>
+  <path d="M0 0H1440V1050H0Z" fill="url(#edge)" mask="url(#lines)"/>
+</svg>
