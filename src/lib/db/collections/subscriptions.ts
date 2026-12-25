@@ -70,7 +70,8 @@ export async function getActiveSubscriptionByClerkId(clerkUserId: string) {
   // user already paid for (Dodo reports an immediate cancel as "cancelled").
   return subscriptions.findOne({
     clerkUserId,
-    productId: getProProductId(),
+    // "manual_comp" marks a complimentary Pro subscription added by hand.
+    productId: { $in: [getProProductId(), "manual_comp"] },
     $or: [
       { status: { $in: ACTIVE_STATUSES } },
       { status: "cancelled", currentPeriodEnd: { $gt: new Date() } },
