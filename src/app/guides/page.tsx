@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { guidePath, guides } from "@/lib/guides";
 
 const title = "Animated map video guides — Chizu";
 const description =
@@ -17,31 +18,31 @@ export default function Guides() {
   return (
     <>
       <h1 className="text-5xl font-extrabold tracking-tight">Chizu guides</h1>
-      <Link
-        href="/guides/highlight-country-map-video"
-        className="group mt-10 grid items-center overflow-hidden rounded-3xl border border-ink/10 bg-white transition hover:shadow-lg md:grid-cols-2"
-      >
-        <Image
-          src="/add-scenes.webp"
-          width={960}
-          height={540}
-          alt="Switzerland and Italy filled with their flags"
-          className="h-full w-full object-cover"
-        />
-        <div className="p-7 lg:p-12">
-          <p className="text-sm font-bold text-brand">Beginner · 8 steps</p>
-          <h2 className="my-4 text-3xl font-extrabold tracking-tight">
-            How to highlight a country on a map video
-          </h2>
-          <p>
-            Try different fills and reveal animations, then time the highlight
-            to your narration and export an MP4.
-          </p>
-          <span className="mt-6 flex items-center gap-2 font-bold text-brand">
-            Read guide <ArrowRight size={18} />
-          </span>
-        </div>
-      </Link>
+      <div className="mt-10 grid gap-8">
+        {guides.map((guide) => (
+          <Link
+            key={guide.slug}
+            href={guidePath(guide.slug)}
+            className="group grid items-center overflow-hidden rounded-3xl border border-ink/10 bg-white transition hover:shadow-lg md:grid-cols-2"
+          >
+            <Image
+              src={guide.image}
+              width={960}
+              height={540}
+              alt={guide.imageAlt}
+              className="h-full w-full object-cover"
+            />
+            <div className="p-7 lg:p-12">
+              <p className="text-sm font-bold text-brand">{guide.label}</p>
+              <h2 className="my-4 text-3xl font-extrabold tracking-tight">{guide.heading}</h2>
+              <p>{guide.summary}</p>
+              <span className="mt-6 flex items-center gap-2 font-bold text-brand">
+                Read guide <ArrowRight size={18} />
+              </span>
+            </div>
+          </Link>
+        ))}
+      </div>
     </>
   );
 }

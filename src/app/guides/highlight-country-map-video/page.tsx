@@ -2,16 +2,15 @@ import Link from "next/link";
 import { ChevronRight, Download } from "lucide-react";
 import { JsonLd } from "@/lib/jsonld";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { getGuide, guidePath } from "@/lib/guides";
 import Image from "next/image";
 import { Snapshot } from "./Snapshot";
 import { Demo } from "./Demo";
 import styles from "./guide.module.css";
 
-const title =
-  "How to Highlight a Country on a Map Video (Step by Step) — Chizu";
-const description =
-  "Highlight any country on an animated map video: pick a color or flag, add a fade or wipe reveal, and export an MP4 for YouTube, Shorts or TikTok.";
-const url = "/guides/highlight-country-map-video";
+const guide = getGuide("highlight-country-map-video");
+const { title, description, image } = guide;
+const url = guidePath(guide.slug);
 export const metadata = {
   title,
   description,
@@ -22,13 +21,13 @@ export const metadata = {
     url,
     siteName: SITE_NAME,
     type: "article",
-    images: ["/add-scenes.webp"],
+    images: [image],
   },
   twitter: {
     title,
     description,
     card: "summary_large_image",
-    images: ["/add-scenes.webp"],
+    images: [image],
   },
 };
 
@@ -72,10 +71,12 @@ export default function HighlightGuide() {
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: "How to highlight a country on a map video",
+          headline: guide.heading,
           description,
           mainEntityOfPage: SITE_URL + url,
-          image: SITE_URL + "/add-scenes.webp",
+          image: SITE_URL + image,
+          datePublished: guide.published,
+          dateModified: guide.updated,
           author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         }}
       />
@@ -86,10 +87,10 @@ export default function HighlightGuide() {
               <Link href="/guides" className="hover:underline">
                 Guides
               </Link>
-              <ChevronRight size={15} /> Beginner · 8 steps
+              <ChevronRight size={15} /> {guide.label}
             </div>
             <h1 className="text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.08] font-extrabold tracking-[-0.04em] text-balance">
-              How to highlight a country on a map video
+              {guide.heading}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-ink/80">
               Fill a country with its flag, a solid color or your own image. In
