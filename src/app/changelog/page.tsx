@@ -21,9 +21,42 @@ type Entry = {
 // Newest first, with one sentence per feature.
 const entries: Entry[] = [
   {
+    version: "0.0.5",
+    date: "December 30, 2026",
+    latest: true,
+    description: "Draw a route, let the camera follow the journey and add animated text to tell the story.",
+    features: [
+      "Draw directly on the map with Pen, Arc or Freehand, then move points, bend segments or smooth the entire path.",
+      "Snap routes to the same starting point or join them end to end.",
+      "Choose Draw, Erase, Flow, Moving dot, Trail or Static and customise the line, arrowheads, direction, timing and easing.",
+      "Add a 3D airplane, helicopter, car, motorcycle, train or ship, and choose whether to show the route underneath.",
+      "Set checkpoints to change vehicles or adjust their settings, with a brief stop whenever you switch vehicles.",
+      "Set a cruising altitude and watch aircraft climb, bank through turns and descend automatically.",
+      "Choose Follow for steady camera movement along the route, with smooth transitions back to your camera keyframes.",
+      "Preview a route, add it to the timeline and export the animation with your video.",
+      "Add animated titles, dates and place names, then drag them into position on the video.",
+      "Keep text fixed on screen or attach it to a place so it moves with the map.",
+      "Lay text flat on the map or stand it up in 3D, with adjustable depth, direction and shadow. Vehicles pass in front of standing text and behind it.",
+      "Style text with four fonts, your own colours, an outline and a background.",
+      "Bring text in with Fade, Pop or Typewriter, or make 3D letters rise from the ground or stand up.",
+    ],
+    changes: [
+      "Use Hand or hold Space and drag to pan beyond the current view while drawing.",
+      "Wheels stop during checkpoint pauses while helicopter rotors keep spinning, both in the editor and in MP4 exports.",
+      "Undo and redo now cover path edits and timeline clips.",
+    ],
+    fixes: [
+      "A single flag now spans a country’s mainland and islands, including islands across the international date line.",
+      "Opening Animated Path keeps old drawings off the map until you choose Recover drawing.",
+      "Vehicles stay aligned with the route on tilted maps, and paths that leave the screen and return no longer show a stray line across the map.",
+      "The camera keeps its framing between consecutive Follow clips and when you scrub past the end of the timeline.",
+      "The playhead stays in place when you edit a timeline with audio longer than your clips.",
+      "The map in the editor no longer freezes after you export a video.",
+    ],
+  },
+  {
     version: "0.0.4",
     date: "December 22, 2026",
-    latest: true,
     description: "Rotate and tilt the map, undo timeline edits, and export at up to 60 fps.",
     features: [
       "Rotate and tilt the map, save the angle in camera keyframes, and double right-click to return to a flat, north-up view.",

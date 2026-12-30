@@ -4,7 +4,7 @@ import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 // Natural Earth boundaries projected from world-atlas countries-50m. See map-license.txt.
 import map from "./map.json";
-import styles from "./guide.module.css";
+import styles from "../guide.module.css";
 
 const reveals = ["Fade in", "Directional wipe", "Radial fill", "Split reveal"];
 

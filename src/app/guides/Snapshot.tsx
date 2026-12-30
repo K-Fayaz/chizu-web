@@ -3,7 +3,8 @@ import Image from "next/image";
 // Coordinates use a 640-unit-wide editor snapshot. The crop and annotations
 // scale together, so the arrows stay on the controls at any viewport width.
 type Props = {
-  file: "select-aspect-ratio" | "europe" | "import-audio";
+  file: "select-aspect-ratio" | "europe" | "import-audio" | `route/${string}`;
+  alt?: string;
   crop: [number, number, number, number];
   marks: [
     x: number,
@@ -16,6 +17,7 @@ type Props = {
 
 export function Snapshot({
   file,
+  alt = "Chizu editor",
   crop: [left, top, width, height],
   marks,
 }: Props) {
@@ -27,9 +29,13 @@ export function Snapshot({
       >
         <Image
           src={`/${file}.webp`}
-          alt="Chizu editor"
-          width={file === "europe" ? 1440 : 1120}
-          height={file === "europe" ? 986 : 630}
+          alt={alt}
+          width={
+            file.startsWith("route/") ? 1280 : file === "europe" ? 1440 : 1120
+          }
+          height={
+            file.startsWith("route/") ? 760 : file === "europe" ? 986 : 630
+          }
           unoptimized
           className="absolute max-w-none"
           style={{

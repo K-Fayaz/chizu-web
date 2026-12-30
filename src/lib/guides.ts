@@ -26,6 +26,20 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
+    slug: "animate-a-route-on-a-map",
+    title: "How to Animate a Route on a Map with Moving Vehicles — Chizu",
+    heading: "How to animate a route on a map",
+    description:
+      "Draw a travel route in Chizu, add a moving 3D car, switch to a train at a checkpoint and follow the journey with the camera. Export your map video as an MP4.",
+    summary:
+      "Draw a trip through Switzerland, switch from car to train at a checkpoint and follow the route with the camera.",
+    label: "Beginner · 8 steps",
+    image: "/route/geneva-zurich.webp",
+    imageAlt: "A blue train on the orange route from Geneva to Zurich in Chizu’s Terrain view",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+  },
+  {
     slug: "highlight-country-map-video",
     title: "How to Highlight a Country on a Map Video (Step by Step) — Chizu",
     heading: "How to highlight a country on a map video",
